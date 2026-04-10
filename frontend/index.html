@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Demo App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #f4f7fb;
+        }
+        h1 {
+            color: #1f2937;
+        }
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-top: 20px;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1d4ed8;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1>DevOps Multi-Service Application</h1>
+    <div class="card">
+        <p>This frontend calls the backend API deployed through Jenkins + FluxCD.</p>
+        <button onclick="loadMessage()">Call Backend API</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        async function loadMessage() {
+            try {
+                const res = await fetch('/api/message');
+                const data = await res.json();
+                document.getElementById('result').innerHTML =
+                    `<p><b>Message:</b> ${data.message}</p><p><b>Version:</b> ${data.version}</p>`;
+            } catch (e) {
+                document.getElementById('result').innerHTML =
+                    `<p style="color:red;">Backend not reachable.</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
